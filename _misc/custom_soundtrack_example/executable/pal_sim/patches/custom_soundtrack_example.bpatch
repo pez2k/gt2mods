@@ -1,0 +1,95 @@
+# Example script to modify the streamed music settings to support custom soundtracks
+# This example writes the US soundtrack settings to any GT2 executable
+# Start and end sectors for each track can be found by analysing MUSIC.DAT with jPSXdec or from an xa-interleaver log
+# Note that the tracks are in channel order, not first sector order or track order
+
+g 84F00 # Jump close to where the pattern is expected to optimise pattern finding speed
+
+# Find and move to the pattern just before the list of settings
+p 00 01 40 01 00 02 80 02 60 01 00 00
+m 0C # Skip over the pattern
+
+# Modify the stream settings, which start at 0x86028 JP 1.1 / 0x861C0 US 1.2 / 0x861FC PAL
+m 4           # Pointer to the string name of channel 1, skip over it
+w 02 00 00 00 # Start sector of channel 1 in MUSIC.DAT - in this example, write the value from the US version
+w 76 4C 00 00 # End sector of channel 1 in MUSIC.DAT - in this example, write the value from the US version
+
+m 4           # Pointer to the string name of channel 2
+w 17 40 00 00 # Start sector of channel 2 in MUSIC.DAT
+w DF 7F 00 00 # End sector of channel 2 in MUSIC.DAT
+
+m 4           # Channel 3
+w 01 00 00 00
+w 25 4F 00 00
+
+m 4           # Channel 4
+w 76 4C 00 00
+w 56 8A 00 00
+
+m 4           # Channel 5
+w 03 00 00 00
+w 17 40 00 00
+
+m 4           # Channel 6
+w 00 00 00 00
+w 64 62 00 00
+
+m 4           # Channel 7
+w 56 8A 00 00
+w B2 9A 00 00
+
+m 4           # Channel 8
+w 25 4F 00 00
+w 41 7D 00 00
+
+m 4           # Channel 9
+w 64 62 00 00
+w D8 87 00 00
+
+m 4           # Channel 10
+w D8 87 00 00
+w 60 9A 00 00
+
+m 4           # Channel 11
+w C6 9D 00 00
+w D2 9F 00 00
+
+m 4           # Channel 12
+w 60 9A 00 00
+w C4 9D 00 00
+
+m 4           # Channel 13
+w C4 9D 00 00
+w 4C A0 00 00
+
+m 4           # Channel 14
+w B2 9A 00 00
+w C6 9D 00 00
+
+m 4           # Channel 15
+w D2 9F 00 00
+w BA A1 00 00
+
+m 4           # Channel 16
+w B0 A1 00 00
+w A0 A2 00 00
+
+m 4           # Channel 17
+w 4C A0 00 00
+w B0 A1 00 00
+
+m 4           # Channel 18
+w DF 92 00 00
+w F3 A1 00 00
+
+m 4           # Channel 19
+w DF 7F 00 00
+w DF 92 00 00
+
+m 4           # Channel 20
+w 95 97 00 00
+w D9 A1 00 00
+
+m 4           # Channel 21
+w 41 7D 00 00
+w 95 97 00 00
